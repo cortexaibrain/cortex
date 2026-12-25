@@ -1,0 +1,22 @@
+// Cortex: your own AI brain on Cloudflare's free plan.
+// The "Deploy to Cloudflare" button reads this file: it creates the D1 database
+// below in your account and fills in its id for you. No paid features are used.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cortex",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cortex-brain",
+      "migrations_dir": "migrations","database_id": "4def33d1-76b4-4987-816c-72964359c455"
+    }
+  ],
+  "vars": {
+    // Time zone used for dates like a decision's default day. Any IANA name, e.g. "America/Chicago".
+    "TIMEZONE": "America/Chicago"
+  }
+}

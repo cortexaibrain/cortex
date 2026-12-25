@@ -1,0 +1,39 @@
+{
+  "name": "cortex",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cortex: your own AI brain. A remote MCP server on your free Cloudflare account that every AI you use can read and write.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "e2e": "node scripts/e2e-client.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "test:coverage": "vitest run --coverage --coverage.provider=istanbul --coverage.include=src/**"
+  },
+  "cloudflare": {
+    "bindings": {
+      "BRAIN_SECRET": {
+        "description": "Your brain's lock: a long random value (at least 32 characters). Make one with `openssl rand -hex 32` or any password generator. Anyone with it can read and write your brain, so keep it private."
+      },
+      "DB": {
+        "description": "Where your brain is stored (a free Cloudflare D1 database). The default name is fine."
+      }
+    }
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@vitest/coverage-istanbul": "~4.1",
+    "typescript": "^5.9.3",
+    "vitest": "~4.1",
+    "wrangler": "^4.177.0"
+  }
+}

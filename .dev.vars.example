@@ -1,0 +1,2 @@
+# Your brain's lock. Use a long random value (at least 32 characters), e.g. from: openssl rand -hex 32
+BRAIN_SECRET=replace-with-a-long-random-value-at-least-32-characters
